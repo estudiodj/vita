@@ -4,112 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&display=swap" rel="stylesheet">
 <style>
 :root{--amarillo:#FFE9A0;--azul:#1F3FFF;--coral:#FF7A5C;--fondo:#FBF8F1;--tinta:#0F1B3D;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.6}
+body{font-family:'DM Sans',Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.6}
+h1,h2,h3,.logo,.precio,.frase p{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100;}
 
 /* ----- MENÚ ----- */
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--amarillo);position:sticky;top:0;z-index:20;gap:12px}
-.logo{font-size:34px;font-weight:900;color:var(--tinta);position:relative;display:inline-block;letter-spacing:1px;text-decoration:none}
-.logo::after{content:"";position:absolute;left:62%;bottom:-2px;width:18px;height:9px;border-bottom:4px solid var(--coral);border-radius:0 0 20px 20px}
-nav{display:flex;gap:18px}
-nav a{text-decoration:none;color:var(--tinta);font-weight:bold}
+.logo{font-size:34px;font-weight:700;color:var(--tinta);position:relative;display:inline-block;letter-spacing:.5px;text-decoration:none}
+.logo::after{content:"";position:absolute;left:64%;bottom:-1px;width:16px;height:8px;border-bottom:3px solid var(--coral);border-radius:0 0 20px 20px}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--tinta);font-weight:500}
 nav a:hover{color:var(--azul)}
 .acciones{display:flex;align-items:center;gap:10px}
-.carrito-btn{background:var(--tinta);color:white;border:none;border-radius:30px;padding:8px 16px;font-weight:bold;cursor:pointer;font-size:15px}
-.carrito-btn span{background:var(--coral);border-radius:20px;padding:0 8px;margin-left:4px}
+.carrito-btn{background:var(--tinta);color:white;border:none;border-radius:30px;padding:8px 16px;font-weight:500;cursor:pointer;font-size:15px;font-family:inherit}
+.carrito-btn span{background:var(--coral);border-radius:20px;padding:0 8px;margin-left:6px}
 .menu-btn{display:none;background:none;border:none;font-size:30px;cursor:pointer;color:var(--tinta)}
 @media(max-width:760px){
 .menu-btn{display:block}
-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--amarillo);flex-direction:column;padding:16px 24px;gap:12px;border-top:2px solid var(--tinta)}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--amarillo);flex-direction:column;padding:16px 24px;gap:12px}
 nav.abierto{display:flex}
 }
 
-/* ----- PORTADA CON CARRUSEL ----- */
-.hero{background:var(--amarillo);padding:50px 24px}
-.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.hero h1{font-size:46px;color:var(--azul);line-height:1.1;margin-bottom:14px}
-.hero p{font-size:20px;margin-bottom:24px}
-.carrusel{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:white;border:3px solid var(--tinta)}
-.carrusel .foto{position:absolute;inset:0;opacity:0;transition:opacity 1s;border-radius:0}
-.carrusel .foto.activa{opacity:1}
-@media(max-width:760px){.hero-inner{grid-template-columns:1fr}.hero h1{font-size:36px}}
+/* ----- PORTADA: carrusel detrás del texto, fundido con el amarillo ----- */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--amarillo);padding:60px 24px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s}
+.slide.activa{opacity:1}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,233,160,.55) 0%,rgba(255,233,160,.80) 70%,rgba(251,248,241,1) 100%)}
+.hero-texto{position:relative;z-index:2;max-width:680px}
+.hero h1{font-size:58px;font-weight:600;color:var(--tinta);line-height:1.05;margin-bottom:16px}
+.hero h1 em{color:var(--azul);font-style:italic}
+.hero p{font-size:19px;margin-bottom:28px}
+@media(max-width:760px){.hero h1{font-size:40px}}
 
-/* ----- FOTOS (si no hay imagen, muestra el texto) ----- */
-.foto{position:relative;aspect-ratio:1/1;background:var(--fondo);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#999;font-size:14px;text-align:center;margin-bottom:14px}
-.foto img,.foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ----- FOTOS DE PRODUCTO (si no hay imagen, muestra el texto) ----- */
+.foto{position:relative;aspect-ratio:1/1;background:#F3EEE2;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#A9A291;font-size:14px;text-align:center;margin-bottom:14px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ----- GENERAL ----- */
-.btn{display:inline-block;background:var(--coral);color:white;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;border:none;cursor:pointer;font-size:15px;text-align:center}
+.btn{display:inline-block;background:var(--coral);color:white;padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:500;border:none;cursor:pointer;font-size:15px;text-align:center;font-family:inherit}
 .btn:hover{background:var(--azul)}
-.btn.gris{background:#C9C9C9;color:#555;pointer-events:none}
-.btn.claro{background:white;color:var(--tinta);border:2px solid var(--tinta)}
-section{padding:60px 24px;max-width:1100px;margin:0 auto}
-section h2{font-size:32px;color:var(--azul);margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
-.card{background:white;border:3px solid var(--amarillo);border-radius:20px;padding:20px;display:flex;flex-direction:column}
-.card h3{margin-bottom:6px}
-.card p{flex-grow:1}
-.card ul{margin:8px 0 8px 18px;font-size:15px}
-.precio{font-size:24px;font-weight:900;color:var(--azul);margin:10px 0}
-.precio small{font-size:14px;font-weight:normal;color:var(--tinta)}
-.botones{display:flex;flex-direction:column;gap:8px}
-.estrella{border-color:var(--coral)}
-.etiqueta{align-self:flex-start;background:var(--coral);color:white;font-size:13px;font-weight:bold;padding:4px 12px;border-radius:20px;margin-bottom:10px}
-.vacia{border-style:dashed;justify-content:center;text-align:center}
-.alt{background:var(--amarillo)}
-.alt section{padding-top:60px}
-.serum-box{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.serum-box .foto{margin:0}
-@media(max-width:760px){.serum-box{grid-template-columns:1fr}}
+.btn.gris{background:#E4E0D6;color:#8A8574;pointer-events:none}
+.btn.claro{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
+.btn.claro:hover{background:var(--tinta);color:white}
+section{padding:64px 24px;max-width:1100px;margin:0 auto}
+section h2{font-size:36px;font-weight:600;color:var(--tinta);margin-bottom:8px}
+.sub{color:#5B6275;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:24px}
+.card{background:white;border:2px solid transparent;border-radius:20px;padding:18px;display:flex;flex-direction:column;box-shadow:0 4px 20px rgba(15,27,61,.06);transition:border-color .2s,transform .2s}
+.card:hover,.card:focus-within{border-color:var(--amarillo);transform:translateY(-3px)}
+.card h3{font-size:22px;font-weight:600;margin-bottom:4px}
+.card p{flex-grow:1;font-size:15px}
+.card ul{margin:8px 0 8px 18px;font-size:14px}
+.precio{font-size:24px;font-weight:600;color:var(--azul);margin:10px 0}
+.precio small{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:#5B6275}
+.botones{display:flex;gap:8px;flex-wrap:wrap}
+.etiqueta{align-self:flex-start;color:var(--coral);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 
-/* ----- FRASE DE MARCA ----- */
-.frase{background:var(--azul);color:white;text-align:center;padding:60px 24px}
-.frase p{font-size:34px;font-weight:900;max-width:800px;margin:0 auto;line-height:1.25}
-.frase p::after{content:"";display:block;width:40px;height:16px;margin:16px auto 0;border-bottom:5px solid var(--coral);border-radius:0 0 30px 30px}
+/* ----- TARJETA HORIZONTAL (serum y ebook): más compacta ----- */
+.horizontal{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;max-width:780px;margin-top:24px}
+.horizontal .foto{margin:0}
+.horizontal.libro{grid-template-columns:170px 1fr}
+.horizontal.libro .foto{aspect-ratio:3/4}
+@media(max-width:640px){.horizontal,.horizontal.libro{grid-template-columns:1fr}.horizontal .foto{max-width:240px}}
+
+/* ----- FRASE DE MARCA: limpia, sin franja ----- */
+.frase{text-align:center;padding:30px 24px 10px}
+.frase p{font-size:40px;font-weight:400;font-style:italic;color:var(--tinta);max-width:800px;margin:0 auto;line-height:1.2}
+.frase p::after{content:"";display:block;width:36px;height:14px;margin:14px auto 0;border-bottom:3px solid var(--coral);border-radius:0 0 30px 30px}
+@media(max-width:760px){.frase p{font-size:30px}}
 
 /* ----- GALERÍA DE MARCA ----- */
-.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
 .galeria .foto{margin:0;border-radius:20px}
 
 /* ----- NEWSLETTER ----- */
-.newsletter{background:var(--tinta);color:white;text-align:center;padding:60px 24px}
-.newsletter h2{color:var(--amarillo);font-size:30px;margin-bottom:8px}
-.newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.newsletter input[type=email]{padding:12px 18px;border-radius:30px;border:none;font-size:16px;width:280px;max-width:100%}
-.newsletter label{display:block;font-size:13px;margin-top:12px}
-.newsletter .gracias{color:var(--amarillo);font-weight:bold;margin-top:14px}
+.newsletter{background:var(--tinta);color:white;text-align:center;padding:64px 24px}
+.newsletter h2{color:var(--amarillo);font-family:'Fraunces',Georgia,serif;font-size:34px;font-weight:600;margin-bottom:6px}
+.newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.newsletter input[type=email]{padding:12px 18px;border-radius:30px;border:none;font-size:16px;width:280px;max-width:100%;font-family:inherit}
+.newsletter label{display:block;width:100%;font-size:13px;margin-top:10px}
+.newsletter .gracias{color:var(--amarillo);font-weight:700;margin-top:14px}
 
 /* ----- BITÁCORA ----- */
-.entrada .fecha{font-size:13px;color:var(--coral);font-weight:bold}
+.entrada .fecha{font-size:12px;color:var(--coral);font-weight:700;letter-spacing:1px;text-transform:uppercase}
 
 /* ----- PIE DE PÁGINA ----- */
 footer{background:var(--amarillo);padding:50px 24px 24px}
 .pie{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px}
-.pie h4{color:var(--azul);margin-bottom:10px}
+.pie h4{font-family:'Fraunces',Georgia,serif;font-size:18px;margin-bottom:10px}
 .pie a{display:block;color:var(--tinta);text-decoration:none;margin-bottom:6px}
 .pie a:hover{color:var(--azul)}
 .contacto-btns{display:flex;flex-direction:column;gap:8px}
-.contacto-btns a{background:var(--tinta);color:white;border-radius:30px;padding:8px 16px;text-align:center;font-weight:bold}
+.contacto-btns a{background:var(--tinta);color:white;border-radius:30px;padding:8px 16px;text-align:center;font-weight:500}
 .contacto-btns a:hover{background:var(--coral);color:white}
 .derechos{text-align:center;font-size:13px;margin-top:30px}
 
 /* ----- CARRITO ----- */
-.fondo-oscuro{display:none;position:fixed;inset:0;background:rgba(15,27,61,.5);z-index:30}
+.fondo-oscuro{display:none;position:fixed;inset:0;background:rgba(15,27,61,.45);z-index:30}
 .panel{position:fixed;top:0;right:-420px;width:400px;max-width:100%;height:100%;background:var(--fondo);z-index:40;padding:24px;transition:right .3s;display:flex;flex-direction:column}
 .panel.abierto{right:0}
 .fondo-oscuro.abierto{display:block}
-.panel h3{color:var(--azul);font-size:24px;margin-bottom:16px;display:flex;justify-content:space-between}
+.panel h3{font-family:'Fraunces',Georgia,serif;font-size:26px;margin-bottom:16px;display:flex;justify-content:space-between}
 .panel h3 button{background:none;border:none;font-size:26px;cursor:pointer}
 .items{flex-grow:1;overflow-y:auto}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:white;border-radius:14px;padding:12px;margin-bottom:10px}
-.item button{background:none;border:none;color:var(--coral);font-weight:bold;cursor:pointer}
 .cant{display:flex;align-items:center;gap:6px}
-.cant button{background:var(--amarillo);color:var(--tinta);border-radius:50%;width:26px;height:26px}
-.total{font-weight:900;font-size:18px;margin:12px 0}
-.aviso{font-size:13px;margin-top:10px}
+.cant button{background:var(--amarillo);color:var(--tinta);border:none;border-radius:50%;width:26px;height:26px;cursor:pointer}
+.total{font-weight:700;font-size:18px;margin:12px 0}
+.aviso{font-size:13px;margin-top:10px;color:#5B6275}
 </style>
 </head>
 <body>
@@ -132,20 +141,17 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </header>
 
 <!-- ================= PORTADA ================= -->
-<!-- Para el carrusel: sube a GitHub las fotos portada-1.jpg, portada-2.jpg y portada-3.jpg -->
+<!-- Las fotos portada-1.jpg, portada-2.jpg y portada-3.jpg pasan detrás del texto, con un velo amarillo encima -->
 <!-- Si prefieres un video, cambia una línea <img ...> por: <video src="portada.mp4" autoplay muted loop playsinline></video> -->
 <div class="hero">
-<div class="hero-inner">
-<div>
-<h1>Vive con más Vita</h1>
+<div class="slide activa"><img src="portada-1.jpg" alt="" onerror="this.remove()"></div>
+<div class="slide"><img src="portada-2.jpg" alt="" onerror="this.remove()"></div>
+<div class="slide"><img src="portada-3.jpg" alt="" onerror="this.remove()"></div>
+<div class="velo"></div>
+<div class="hero-texto">
+<h1>Vive con más <em>Vita</em></h1>
 <p>Cosmética de base natural, guías para tu piel y planeadores para crear buenos hábitos.</p>
 <a class="btn" href="#serum">Ver productos</a>
-</div>
-<div class="carrusel">
-<div class="foto activa">Foto de portada 1<img src="portada-1.jpg" alt="Vita" onerror="this.remove()"></div>
-<div class="foto">Foto de portada 2<img src="portada-2.jpg" alt="Vita" onerror="this.remove()"></div>
-<div class="foto">Foto de portada 3<img src="portada-3.jpg" alt="Vita" onerror="this.remove()"></div>
-</div>
 </div>
 </div>
 
@@ -153,17 +159,16 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 <section id="serum">
 <h2>Vita Serum</h2>
 <!-- TARJETA -->
-<div class="card estrella serum-box">
+<div class="card horizontal">
 <div class="foto">Foto del serum<img src="serum.jpg" alt="Vita Serum" onerror="this.remove()"></div>
 <div>
 <span class="etiqueta">Producto estrella</span>
 <h3>Vita Serum para pestañas</h3>
 <p>Serum de base natural para fortalecer y cuidar tus pestañas. Formulado sin disruptores endocrinos conocidos.</p>
-<div class="precio">$80.000 COP</div>
-<div class="precio">18 € <small>Unión Europea</small></div>
+<div class="precio">$80.000 COP &nbsp;·&nbsp; 18 € <small>Unión Europea</small></div>
 <div class="botones">
-<button class="btn" onclick="agregar('Vita Serum',80000,'COP')">Añadir al carrito (COP)</button>
-<button class="btn claro" onclick="agregar('Vita Serum',18,'EUR')">Añadir al carrito (€)</button>
+<button class="btn" onclick="agregar('Vita Serum',80000,'COP')">Añadir (COP)</button>
+<button class="btn claro" onclick="agregar('Vita Serum',18,'EUR')">Añadir (€)</button>
 </div>
 </div>
 </div>
@@ -176,13 +181,13 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </div>
 
 <!-- ================= EBOOKS ================= -->
-<div class="alt"><section id="ebooks">
+<section id="ebooks">
 <h2>Ebooks</h2>
-<p>Descarga inmediata, desde cualquier país.</p>
-<div class="grid">
+<p class="sub">Descarga inmediata, desde cualquier país.</p>
 <!-- TARJETA -->
-<div class="card estrella">
+<div class="card horizontal libro">
 <div class="foto">Portada del ebook<img src="ebook-antimanchas.jpg" alt="Manual Antimanchas" onerror="this.remove()"></div>
+<div>
 <span class="etiqueta">Nuevo</span>
 <h3>Manual Antimanchas</h3>
 <p>El método simple para recuperar tu piel. Aprende por qué aparecen las manchas y qué hacer con cada tipo.</p>
@@ -196,19 +201,15 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 <div class="precio">5,99 €</div>
 <button class="btn" onclick="agregar('Manual Antimanchas',5.99,'EUR')">Añadir al carrito</button>
 </div>
+</div>
 <!-- FIN TARJETA -->
-<!-- Para un ebook nuevo: copia la TARJETA de arriba y pégala aquí, encima de Más guías -->
-<div class="card vacia">
-<h3>Más guías muy pronto</h3>
-<p>Estamos preparando nuevos ebooks para el cuidado de tu piel.</p>
-</div>
-</div>
-</section></div>
+<!-- Para un ebook nuevo: copia la TARJETA de arriba y pégala aquí debajo -->
+</section>
 
 <!-- ================= PLANEADORES ================= -->
 <section id="planeadores">
 <h2>Planeadores digitales</h2>
-<p>Para descargar e imprimir en casa. Organízate y construye buenos hábitos.</p>
+<p class="sub">Para descargar e imprimir en casa. Organízate y construye buenos hábitos.</p>
 <div class="grid">
 <!-- TARJETA -->
 <div class="card">
@@ -247,7 +248,7 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </div>
 <!-- FIN TARJETA -->
 <!-- TARJETA -->
-<div class="card estrella">
+<div class="card">
 <div class="foto">Foto del pack<img src="pack-planeadores.jpg" alt="Pack de planeadores" onerror="this.remove()"></div>
 <span class="etiqueta">Mejor precio</span>
 <h3>Pack de los 4 planeadores</h3>
@@ -259,15 +260,16 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </div>
 </section>
 
-<!-- ================= GALERÍA DE MARCA (sube marca-1.jpg, marca-2.jpg y marca-3.jpg) ================= -->
-<div class="alt"><section>
+<!-- ================= EL MUNDO VITA: fotos de la marca (sube marca-1.jpg, marca-2.jpg y marca-3.jpg) ================= -->
+<section>
 <h2>El mundo Vita</h2>
+<p class="sub">Momentos, rituales y el día a día detrás de la marca.</p>
 <div class="galeria">
 <div class="foto">Foto de marca 1<img src="marca-1.jpg" alt="Vita" onerror="this.remove()"></div>
 <div class="foto">Foto de marca 2<img src="marca-2.jpg" alt="Vita" onerror="this.remove()"></div>
 <div class="foto">Foto de marca 3<img src="marca-3.jpg" alt="Vita" onerror="this.remove()"></div>
 </div>
-</section></div>
+</section>
 
 <!-- ================= PRÓXIMAMENTE ================= -->
 <section id="pronto">
@@ -280,10 +282,10 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </section>
 
 <!-- ================= DESCUBRE: NUESTRAS FÓRMULAS (cambia el texto) ================= -->
-<div class="alt"><section id="descubre">
+<section id="descubre">
 <h2>Descubre nuestras fórmulas</h2>
 <p>Aquí va la explicación de las fórmulas de Vita: qué ingredientes usan, por qué son de base natural y cómo se elaboran.</p>
-</section></div>
+</section>
 
 <!-- ================= SOBRE VITA (cambia el texto) ================= -->
 <section id="sobre">
@@ -308,7 +310,7 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 <!-- Para una entrada nueva: copia una TARJETA de la bitácora y cambia fecha, título y texto -->
 <section id="bitacora">
 <h2>Bitácora Vita</h2>
-<p>Novedades, consejos y lo que va pasando en Vita.</p>
+<p class="sub">Novedades, consejos y lo que va pasando en Vita.</p>
 <div class="grid">
 <!-- TARJETA -->
 <div class="card entrada">
@@ -378,9 +380,9 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </div>
 
 <script>
-// ----- CARRUSEL: cambia de foto cada 4 segundos -----
-var fotos=document.querySelectorAll('.carrusel .foto');var actual=0;
-setInterval(function(){fotos[actual].classList.remove('activa');actual=(actual+1)%fotos.length;fotos[actual].classList.add('activa');},4000);
+// ----- CARRUSEL DE PORTADA: cambia de foto cada 5 segundos -----
+var slides=document.querySelectorAll('.slide');var actual=0;
+setInterval(function(){slides[actual].classList.remove('activa');actual=(actual+1)%slides.length;slides[actual].classList.add('activa');},5000);
 
 // ----- MENÚ: se cierra al tocar una opción en el teléfono -----
 document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('abierto');};});
@@ -395,14 +397,4 @@ var it=carrito.find(function(i){return i.nombre===nombre&&i.moneda===moneda;});
 if(it){it.cant++;}else{carrito.push({nombre:nombre,precio:precio,moneda:moneda,cant:1});}
 guardar();pintar();abrirCarrito();}
 function cambiar(i,d){carrito[i].cant+=d;if(carrito[i].cant<1){carrito.splice(i,1);}guardar();pintar();}
-function pintar(){
-var html='';var tot={COP:0,EUR:0};var n=0;
-carrito.forEach(function(it,i){tot[it.moneda]+=it.precio*it.cant;n+=it.cant;
-html+='<div class="item"><div><strong>'+it.nombre+'</strong><br>'+formato(it.precio,it.moneda)+'</div><div class="cant"><button onclick="cambiar('+i+',-1)">-</button>'+it.cant+'<button onclick="cambiar('+i+',1)">+</button></div></div>';});
-document.getElementById('items').innerHTML=html||'<p>Tu carrito está vacío.</p>';
-var t='';if(tot.COP>0){t+='<p class="total">Total: '+formato(tot.COP,'COP')+'</p>';}if(tot.EUR>0){t+='<p class="total">Total: '+formato(tot.EUR,'EUR')+'</p>';}
-document.getElementById('totales').innerHTML=t;
-document.getElementById('contador').textContent=n;}
-function abrirCarrito(){document.getElementById('panel').classList.add('abierto');document.getElementById('fondo').classList.add('abierto');}
-function cerrarCarrito(){document.getElementById('panel').classList.remove('abierto');document.getElementById('fondo').classList.remove('abierto');}
-function irAPagar(
+function pin
