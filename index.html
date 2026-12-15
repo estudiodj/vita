@@ -290,7 +290,9 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 <!-- ================= SOBRE VITA (cambia el texto) ================= -->
 <section id="sobre">
 <h2>Sobre Vita</h2>
-<p>Aquí va la historia de la marca: quién eres, por qué nació Vita y qué la hace diferente.</p>
+<p style="margin-bottom:14px">Vita empezó a tomar forma a finales de 2023, con un deseo muy sencillo: tener unas pestañas sanas y bonitas. Buscando cómo cuidarlas llegué a la cosmética natural y, al mismo tiempo, me enamoré de los buenos hábitos: organizar lo importante, cuidar los detalles y hacer bonitas las cosas de cada día.</p>
+<p style="margin-bottom:14px">Mientras estudiaba para crear mi propio serum de pestañas, descubrí que lo natural no se queda en un frasco: está en lo que comemos, en lo que vestimos y en todo lo que usamos a diario. Así empecé a estudiar la piel en general: cómo armar una rutina de skincare, por qué aparecen el acné, las manchas o las arrugas, y qué ingredientes de origen natural, vegano y orgánico pueden ayudarnos.</p>
+<p>De todo ese aprendizaje nace Vita: una marca para cuidarte por fuera y organizarte por dentro, con productos de base natural, guías para tu piel y planeadores para crear hábitos que se quedan.</p>
 </section>
 
 <!-- ================= NEWSLETTER ================= -->
@@ -384,17 +386,4 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 <script>
 // ----- CARRUSEL DE PORTADA: cambia de foto cada 5 segundos -----
 var slides=document.querySelectorAll('.slide');var actual=0;
-setInterval(function(){slides[actual].classList.remove('activa');actual=(actual+1)%slides.length;slides[actual].classList.add('activa');},5000);
-
-// ----- MENÚ: se cierra al tocar una opción en el teléfono -----
-document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){document.getElementById('menu').classList.remove('abierto');};});
-
-// ----- CARRITO -----
-var carrito=[];
-try{carrito=JSON.parse(localStorage.getItem('vitaCarrito'))||[];}catch(e){carrito=[];}
-function guardar(){try{localStorage.setItem('vitaCarrito',JSON.stringify(carrito));}catch(e){}}
-function formato(v,m){return m==='COP'?'$'+v.toLocaleString('es-CO')+' COP':v.toFixed(2).replace('.',',')+' €';}
-function agregar(nombre,precio,moneda){
-var it=carrito.find(function(i){return i.nombre===nombre&&i.moneda===moneda;});
-if(it){it.cant++;}else{carrito.push({nombre:nombre,precio:precio,moneda:moneda,cant:1});}
-guardar();pintar();
+setInterval(function(){slides[actual].classList.remove('
