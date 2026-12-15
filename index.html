@@ -337,15 +337,17 @@ footer{background:var(--amarillo);padding:50px 24px 24px}
 </section>
 
 <!-- ================= PIE DE PÁGINA ================= -->
-<!-- Cambia 57XXXXXXXXXX por tu WhatsApp, TU-USUARIO por tu Instagram y el correo por el tuyo -->
+<!-- CONTACTO: WhatsApp Colombia, WhatsApp Europa y correo -->
 <footer>
 <div class="pie">
 <div>
 <h4>Contacta con nosotros</h4>
 <div class="contacto-btns">
-<a href="https://wa.me/57XXXXXXXXXX">WhatsApp</a>
-<a href="https://instagram.com/TU-USUARIO">Instagram</a>
-<a href="mailto:hola@tucorreo.com">Correo</a>
+<a href="https://wa.me/573508335068">WhatsApp Colombia</a>
+<a href="https://wa.me/34637007813">WhatsApp Europa</a>
+<a href="mailto:daniela.gualdronortiz@gmail.com">Correo</a>
+<!-- INSTAGRAM desactivado por ahora: mira las instrucciones en el documento -->
+<!-- <a href="https://instagram.com/TU-USUARIO">Instagram</a> -->
 </div>
 </div>
 <div>
@@ -395,6 +397,4 @@ function formato(v,m){return m==='COP'?'$'+v.toLocaleString('es-CO')+' COP':v.to
 function agregar(nombre,precio,moneda){
 var it=carrito.find(function(i){return i.nombre===nombre&&i.moneda===moneda;});
 if(it){it.cant++;}else{carrito.push({nombre:nombre,precio:precio,moneda:moneda,cant:1});}
-guardar();pintar();abrirCarrito();}
-function cambiar(i,d){carrito[i].cant+=d;if(carrito[i].cant<1){carrito.splice(i,1);}guardar();pintar();}
-function pin
+guardar();pintar();
